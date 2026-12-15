@@ -32,7 +32,7 @@ class User(UserMixin):
 def load_user(user_id):
     conn = psycopg2.connect(DSN)
     cur = conn.cursor()
-    cur.execute("SELECT id, username, email FROM users WHERE id = %s", (int(user_id),))
+    cur.execute("SELECT id, username, email FROM taskly_users WHERE id = %s", (int(user_id),))
     user_data = cur.fetchone()
     cur.close()
     conn.close()
@@ -66,21 +66,21 @@ class TaskForm(FlaskForm):
 def init_db():
     conn = psycopg2.connect(DSN)
     cur = conn.cursor()
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id SERIAL PRIMARY KEY, 
-            username VARCHAR(150) NOT NULL, 
-            email VARCHAR(150) NOT NULL UNIQUE, 
-            code TEXT NOT NULL
-        )
-    """)
+    # cur.execute("""
+    #     CREATE TABLE IF NOT EXISTS taskly_users (
+    #         id SERIAL PRIMARY KEY,
+    #         username VARCHAR(150) NOT NULL,
+    #         email VARCHAR(150) NOT NULL UNIQUE,
+    #         code TEXT NOT NULL
+    #     )
+    # """)
     cur.execute("""
         CREATE TABLE IF NOT EXISTS tasks (
             id SERIAL PRIMARY KEY,
             title TEXT NOT NULL,
             status VARCHAR(50) DEFAULT 'Pending',
             user_id INTEGER NOT NULL,
-            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            FOREIGN KEY (user_id) REFERENCES taskly_users(id) ON DELETE CASCADE
         )
     """)
     conn.commit()
@@ -157,7 +157,7 @@ def register():
         cur = conn.cursor()
         try:
             cur.execute(
-                "INSERT INTO users (username, email, code) VALUES (%s, %s, %s) RETURNING id",
+                "INSERT INTO taskly_users (username, email, code) VALUES (%s, %s, %s) RETURNING id",
                 (name, email, hashed_password)
             )
             row = cur.fetchone()
@@ -191,7 +191,7 @@ def login():
         password = form.password.data
         conn = psycopg2.connect(DSN)
         cur = conn.cursor()
-        cur.execute('SELECT id, username, email, code FROM users WHERE email = %s', (email,))
+        cur.execute('SELECT id, username, email, code FROM taskly_users WHERE email = %s', (email,))
         user_data = cur.fetchone()
         cur.close()
         conn.close()
