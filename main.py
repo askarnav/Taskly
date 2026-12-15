@@ -11,10 +11,9 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 bootstrap = Bootstrap5(app)
 
-app.secret_key = 'MyVerySecretKeyForTaskly2026Andialsousethiskeyforblogman-759jandistudeinclass7cintheyar2026pleasedonotsharethissecretkeywithanyoneintheworlthankyou'
+app.secret_key = 'MyVerySecretKeyForTaskly2026Andialsousethiskeyforblogman-759jandistudeinclass7cintheyar2026pleasedonotsharethissecretkeywithanyoneintheworlthankyou-vaisetoyaartumkoguysmilegibhinhiorguessbhinhikarpaogeitnikhatarnaakhainayekeyincludinghindienglishandhinglishtumjaisepagallognhilikhsakteaisikeyskyukimaibahuthimahaanhuormujheiskeliyebahutdimaaglaganapadtahaifirbhimaikisikonhibatatadekhamerakammalheheuhuhvudsigvbpaeohg'
 app.config['WTF_CSRF_ENABLED'] = False
-DSN = "postgresql://posts_fuui_user:D9VjVBMC5qvlIzx2t7rAv1KC4aFfjp0V@dpg-d9li63u7bikc7393dhp0-a.oregon-postgres.render.com/posts_fuui"
-
+DSN = 'postgresql://neondb_owner:npg_27tfWaThovNn@ep-patient-silence-bib456p0-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require'
 
 
 login_manager = LoginManager()
